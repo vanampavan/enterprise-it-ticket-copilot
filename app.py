@@ -48,7 +48,7 @@ async def lifespan(app):
     for name in ("category","priority"):
         path=ROOT/"models"/f"{name}_classifier.joblib"
         if path.exists(): models[name]=joblib.load(path)
-    if (ROOT/"models"/"faiss_index"/"sops.faiss").exists():
+    if (ROOT/"models"/"faiss_index"/"metadata.json").exists():
         try:
             global rag
             rag=RAGEngine()
