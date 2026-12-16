@@ -1,0 +1,26 @@
+title,description,category,priority
+VPN disconnects every few minutes,Remote staff VPN tunnel disconnects and cannot reach internal tools,Network & VPN,High
+Cannot connect to corporate VPN,VPN client fails to establish a secure connection from home,Network & VPN,Medium
+WiFi network is unavailable,Office laptop cannot see corporate wireless network,Network & VPN,Medium
+DNS resolution failure,Internal hostnames do not resolve on office network,Network & VPN,High
+Slow network connection,Network is very slow for several employees,Network & VPN,Medium
+MFA code not accepted,Authenticator code rejected during sign in,Identity & Access,High
+Forgotten password,User cannot sign in after forgetting password,Identity & Access,Medium
+Account locked out,Repeated login attempts locked the employee account,Identity & Access,Medium
+Access request pending,Employee needs access to approved business application,Identity & Access,Low
+New employee account setup,New joiner requires an identity account,Identity & Access,Medium
+Software license expired,Design application reports that license has expired,Software & Licensing,Medium
+Unable to activate software,Application activation fails with license server error,Software & Licensing,High
+License assignment request,Employee needs an available software license,Software & Licensing,Low
+Office application activation,Office suite displays an activation warning,Software & Licensing,Medium
+Software installation blocked,Approved software install is failing on workstation,Software & Licensing,Medium
+Laptop will not power on,Company laptop does not start when power button is pressed,Hardware & Device,High
+Laptop battery drains quickly,Device battery loses charge unusually fast,Hardware & Device,Medium
+Broken laptop screen,Employee reports a cracked laptop display,Hardware & Device,High
+Keyboard is not responding,Several keys on laptop keyboard do not work,Hardware & Device,Low
+Docking station not detected,External monitor and dock are not recognized,Hardware & Device,Medium
+Outlook is not syncing,New email messages do not appear in desktop Outlook,Email & Collaboration,High
+Cannot send email,Outgoing messages remain stuck in outbox,Email & Collaboration,High
+Calendar sharing issue,Shared calendar is not visible in Outlook,Email & Collaboration,Low
+Teams microphone not working,Microphone is unavailable during collaboration calls,Email & Collaboration,Medium
+Mailbox search is slow,Searching messages in mailbox takes a long time,Email & Collaboration,Low
