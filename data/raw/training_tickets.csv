@@ -24,3 +24,8 @@ Cannot send email,Outgoing messages remain stuck in outbox,Email & Collaboration
 Calendar sharing issue,Shared calendar is not visible in Outlook,Email & Collaboration,Low
 Teams microphone not working,Microphone is unavailable during collaboration calls,Email & Collaboration,Medium
 Mailbox search is slow,Searching messages in mailbox takes a long time,Email & Collaboration,Low
+VPN unavailable during major outage,Multiple departments cannot access the corporate VPN and critical business systems,Network & VPN,Critical
+Suspected account compromise,Employee account shows unauthorized sign in activity and access must be blocked immediately,Identity & Access,Critical
+Production workstation failure,Operations workstation failure is stopping an essential business process,Hardware & Device,Critical
+Company-wide email outage,Employees across the company cannot send or receive business email,Email & Collaboration,Critical
+Critical license server outage,Central license server is unavailable and blocks essential engineering work,Software & Licensing,Critical
