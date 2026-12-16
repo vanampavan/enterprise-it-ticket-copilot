@@ -1,18 +1,21 @@
+"""Validate and normalize the starter ticket dataset."""
 from pathlib import Path
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 RAW=ROOT/"data"/"raw"/"training_tickets.csv"
-OUT=ROOT/"data"/"processed"
 
 def main():
-    OUT.mkdir(parents=True,exist_ok=True)
     df=pd.read_csv(RAW)
-    required={"title","description","category","priority"}
-    missing=required-set(df.columns)
-    if missing: raise ValueError(f"Training data is missing columns: {sorted(missing)}")
-    df=df.dropna(subset=list(required)).drop_duplicates()
-    df["text"]=(df["title"].astype(str)+". "+df["description"].astype(str)).str.strip()
-    df.to_csv(OUT/"tickets.csv",index=False)
-    print(f"Prepared {len(df)} ticket examples")
+    if {"text","category","priority"}.issubset(df.columns):
+        df["text"]=df["text"].astype(str).str.strip()
+    elif {"title","description","category","priority"}.issubset(df.columns):
+        df["text"]=(df["title"].fillna("").astype(str)+". "+df["description"].fillna("").astype(str)).str.strip()
+    else:
+        raise ValueError("CSV must contain text/category/priority or title/description/category/priority columns")
+    df=df.dropna(subset=["category","priority"])
+    df=df[df["text"].str.len()>5].drop_duplicates(subset=["text","category","priority"])
+    RAW.parent.mkdir(parents=True,exist_ok=True)
+    df[["text","category","priority"]].to_csv(RAW,index=False)
+    print(f"Validated {len(df)} ticket examples")
 
 if __name__=="__main__": main()
