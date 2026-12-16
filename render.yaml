@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: enterprise-it-ticket-copilot
+    runtime: docker
+    plan: free
+    region: singapore
+    healthCheckPath: /healthz
