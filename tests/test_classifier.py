@@ -1,9 +1,19 @@
-from src.train_classifier import train_one
-def test_calibrated_model_predicts(tmp_path):
-    texts=[f"VPN network failure example {i}" for i in range(6)]+[f"password reset account example {i}" for i in range(6)]
-    labels=["Network & VPN"]*6+["Identity & Access"]*6
-    path=tmp_path/"model.joblib"
-    model=train_one(texts,labels,path)
-    probs=model.predict_proba(["VPN cannot connect"])[0]
-    assert path.exists()
-    assert abs(float(probs.sum())-1)<1e-6
+from pathlib import Path
+import joblib
+import pandas as pd
+
+ROOT=Path(__file__).resolve().parents[1]
+
+def test_seed_dataset_has_all_labels():
+    data=pd.read_csv(ROOT/"data"/"raw"/"training_tickets.csv")
+    assert data["category"].nunique()==5
+    assert data["priority"].nunique()==4
+    assert data["text"].str.len().min()>5
+
+def test_saved_models_return_valid_probabilities():
+    for target,expected in (("category",5),("priority",4)):
+        model=joblib.load(ROOT/"models"/f"{target}_classifier.joblib")
+        probabilities=model.predict_proba(["VPN cannot connect from home and keeps disconnecting"])[0]
+        assert len(probabilities)==expected
+        assert abs(float(probabilities.sum())-1.0)<1e-6
+        assert 0.0<=float(probabilities.max())<=1.0

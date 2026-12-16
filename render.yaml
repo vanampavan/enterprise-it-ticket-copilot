@@ -2,6 +2,20 @@ services:
   - type: web
     name: enterprise-it-ticket-copilot
     runtime: docker
-    plan: free
+    plan: starter
     region: singapore
     healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: CLASSIFICATION_THRESHOLD
+        value: "0.65"
+      - key: SOP_SIMILARITY_THRESHOLD
+        value: "0.35"
+      - key: TOP_K_SOPS
+        value: "3"
+      - key: DATABASE_PATH
+        value: /var/data/tickets.db
+    disk:
+      name: ticket-copilot-data
+      mountPath: /var/data
+      sizeGB: 1

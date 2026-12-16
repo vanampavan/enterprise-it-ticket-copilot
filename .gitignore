@@ -1,8 +1,9 @@
+.venv/
 __pycache__/
 *.py[cod]
-.venv/
 .env
 *.db
-.pytest_cache/
+models/*.joblib
 models/faiss_index/*
 !models/faiss_index/.gitkeep
+.DS_Store

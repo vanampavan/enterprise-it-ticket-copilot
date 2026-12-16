@@ -1,1 +1,1 @@
-"""Core modules for the Enterprise IT Ticket Copilot."""
+"""Enterprise IT Ticket Triage & Auto-Resolution Copilot."""
