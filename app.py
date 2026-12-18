@@ -16,7 +16,7 @@ from src.guardrails import evaluate_guardrails
 ROOT=Path(__file__).resolve().parent
 load_dotenv(ROOT/".env")
 CLASSIFICATION_THRESHOLD=float(os.getenv("CLASSIFICATION_THRESHOLD","0.65"))
-SOP_SIMILARITY_THRESHOLD=float(os.getenv("SOP_SIMILARITY_THRESHOLD","0.35"))
+SOP_SIMILARITY_THRESHOLD=float(os.getenv("SOP_SIMILARITY_THRESHOLD","0.25"))
 TOP_K_SOPS=int(os.getenv("TOP_K_SOPS","3"))
 CATEGORIES=["Network & VPN","Identity & Access","Software & Licensing","Hardware & Device","Email & Collaboration"]
 PRIORITIES=["Low","Medium","High","Critical"]
